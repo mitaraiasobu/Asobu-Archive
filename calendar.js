@@ -6,9 +6,9 @@
    ───────────────────────────────────────────────────────────── */
 (function () {
   var TEXT = {
-    ja: { title: "📆 カレンダー", hint: "配信・動画・ショートを日ごとに表示（日本時間）", today: "今日", week: ["日","月","火","水","木","金","土"], live: "配信中", members: "メン限", year: function (y) { return y + "年"; }, month: function (m) { return m + "月"; }, day: function (m, d) { return m + "月" + d + "日"; }, prev: "前の月", next: "次の月", close: "閉じる", doneDay: function (m, d) { return m + "月" + d + "日 コンプリート！"; }, doneMonth: function (y, m) { return y + "年" + m + "月 コンプリート！"; }, doneYear: function (y) { return y + "年 全部コンプリート！"; }, thanks: { day: "いっぱい見てくれてありがとう🤍", month: "ひと月まるごと寿命献上🤍", year: "一年ぶんの寿命、たしかに受け取ったよ🤍" }, auto: "動画を開いたら自動でチェック", on: "ON", off: "OFF", check: "視聴済みにする", uncheck: "視聴済みを外す", note: "視聴済みのチェックは、お使いのブラウザ（localStorage）に保存しています。\n「Cookieとサイトデータ」を削除すると消えてしまうのでご注意ください。" },
-    en: { title: "📆 Calendar", hint: "Streams, videos and Shorts by day (JST)", today: "Today", week: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], live: "LIVE", members: "Members", year: function (y) { return String(y); }, month: function (m) { return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]; }, day: function (m, d) { return m + "/" + d; }, prev: "Previous month", next: "Next month", close: "Close", doneDay: function (m, d) { return m + "/" + d + " complete!"; }, doneMonth: function (y, m) { return TEXT.en.month(m) + " " + y + " complete!"; }, doneYear: function (y) { return "All of " + y + " complete!"; }, thanks: { day: "Thanks for watching 🤍", month: "A whole month with me 🤍", year: "A whole year with me 🤍" }, auto: "Auto-check videos I open", on: "ON", off: "OFF", check: "Mark as watched", uncheck: "Unmark as watched", note: "Watched marks are saved in this browser (localStorage).\nPlease note that deleting \"Cookies and site data\" will erase them." },
-    ko: { title: "📆 캘린더", hint: "방송·영상·쇼츠를 날짜별로 표시 (일본 시간)", today: "오늘", week: ["일","월","화","수","목","금","토"], live: "방송 중", members: "멤버십", year: function (y) { return y + "년"; }, month: function (m) { return m + "월"; }, day: function (m, d) { return m + "월 " + d + "일"; }, prev: "이전 달", next: "다음 달", close: "닫기", doneDay: function (m, d) { return m + "월 " + d + "일 컴플리트!"; }, doneMonth: function (y, m) { return y + "년 " + m + "월 컴플리트!"; }, doneYear: function (y) { return y + "년 전부 컴플리트!"; }, thanks: { day: "많이 봐줘서 고마워🤍", month: "한 달을 함께해줘서 고마워🤍", year: "일 년을 함께해줘서 고마워🤍" }, auto: "영상을 열면 자동으로 체크", on: "ON", off: "OFF", check: "시청 완료로 표시", uncheck: "시청 완료 해제", note: "시청 체크는 사용 중인 브라우저(localStorage)에 저장돼요.\n\"쿠키 및 사이트 데이터\"를 삭제하면 사라지니 주의해 주세요." }
+    ja: { title: "📆 カレンダー", hint: "配信・動画・ショートを日ごとに表示（日本時間）", today: "今日", week: ["日","月","火","水","木","金","土"], live: "配信中", members: "メン限", year: function (y) { return y + "年"; }, month: function (m) { return m + "月"; }, day: function (m, d) { return m + "月" + d + "日"; }, prev: "前の月", next: "次の月", close: "閉じる", collab: "※第五人格のコラボ配信でタイトルに「アーカイブ」と書いてあるものは、遊目線のゲームプレイ映像です。\n「アーカイブ」と書いていないものは、配信の最後に30分雑談があります。", count: "チェック", save: "📷 画像を保存（チェックあり）", savePlain: "画像を保存（チェックなし）", saving: "画像を作成中…", saveError: "画像を作れませんでした。もう一度お試しください。", doneDay: function (m, d) { return m + "月" + d + "日 コンプリート！"; }, doneMonth: function (y, m) { return y + "年" + m + "月 コンプリート！"; }, doneYear: function (y) { return y + "年 全部コンプリート！"; }, thanks: { day: "いっぱい見てくれてありがとう🤍", month: "ひと月まるごと寿命献上🤍", year: "一年ぶんの寿命、たしかに受け取ったよ🤍" }, auto: "動画を開いたら自動でチェック", on: "ON", off: "OFF", check: "視聴済みにする", uncheck: "視聴済みを外す", note: "視聴済みのチェックは、お使いのブラウザ（localStorage）に保存しています。\n「Cookieとサイトデータ」を削除すると消えてしまうのでご注意ください。" },
+    en: { title: "📆 Calendar", hint: "Streams, videos and Shorts by day (JST)", today: "Today", week: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], live: "LIVE", members: "Members", year: function (y) { return String(y); }, month: function (m) { return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]; }, day: function (m, d) { return m + "/" + d; }, prev: "Previous month", next: "Next month", close: "Close", collab: "* Identity V collab videos with “アーカイブ” (archive) in the title are gameplay from Asobu’s point of view.\nThose without it have 30 minutes of chatting at the end of the stream.", count: "Watched", save: "📷 Save image (with checks)", savePlain: "Save image (no checks)", saving: "Creating image…", saveError: "Could not create the image. Please try again.", doneDay: function (m, d) { return m + "/" + d + " complete!"; }, doneMonth: function (y, m) { return TEXT.en.month(m) + " " + y + " complete!"; }, doneYear: function (y) { return "All of " + y + " complete!"; }, thanks: { day: "Thanks for watching 🤍", month: "A whole month with me 🤍", year: "A whole year with me 🤍" }, auto: "Auto-check videos I open", on: "ON", off: "OFF", check: "Mark as watched", uncheck: "Unmark as watched", note: "Watched marks are saved in this browser (localStorage).\nPlease note that deleting \"Cookies and site data\" will erase them." },
+    ko: { title: "📆 캘린더", hint: "방송·영상·쇼츠를 날짜별로 표시 (일본 시간)", today: "오늘", week: ["일","월","화","수","목","금","토"], live: "방송 중", members: "멤버십", year: function (y) { return y + "년"; }, month: function (m) { return m + "월"; }, day: function (m, d) { return m + "월 " + d + "일"; }, prev: "이전 달", next: "다음 달", close: "닫기", collab: "※제5인격 콜라보 방송 중 제목에 「アーカイブ」(아카이브)라고 적힌 영상은 아소부 시점의 게임 플레이 영상이에요.\n「アーカイブ」가 없는 영상은 방송 마지막에 30분 잡담이 있어요.", count: "체크", save: "📷 이미지 저장 (체크 포함)", savePlain: "이미지 저장 (체크 없음)", saving: "이미지 만드는 중…", saveError: "이미지를 만들지 못했어요. 다시 시도해 주세요.", doneDay: function (m, d) { return m + "월 " + d + "일 컴플리트!"; }, doneMonth: function (y, m) { return y + "년 " + m + "월 컴플리트!"; }, doneYear: function (y) { return y + "년 전부 컴플리트!"; }, thanks: { day: "많이 봐줘서 고마워🤍", month: "한 달을 함께해줘서 고마워🤍", year: "일 년을 함께해줘서 고마워🤍" }, auto: "영상을 열면 자동으로 체크", on: "ON", off: "OFF", check: "시청 완료로 표시", uncheck: "시청 완료 해제", note: "시청 체크는 사용 중인 브라우저(localStorage)에 저장돼요.\n\"쿠키 및 사이트 데이터\"를 삭제하면 사라지니 주의해 주세요." }
   };
 
   function $id(id) { return document.getElementById(id); }
@@ -197,9 +197,19 @@
       Array.prototype.forEach.call($id("calMonth").options, function (o) {
         o.textContent = L.month(Number(o.value)) + (monthDone(view.y, Number(o.value)) ? " 👑" : "");
       });
+      $id("calMonth2").innerHTML = $id("calMonth").innerHTML;
+      $id("calMonth2").value = view.m;
       Array.prototype.forEach.call($id("calYear").options, function (o) {
         o.textContent = L.year(Number(o.value)) + (yearDone(Number(o.value)) ? " 🏆" : "");
       });
+      $id("calYear2").innerHTML = $id("calYear").innerHTML;
+      $id("calYear2").value = view.y;
+    }
+    var count = $id("calCount");
+    if (count) {
+      var month = monthItems(view.y, view.m);
+      var n = month.filter(function (it) { return !!watched[it.id]; }).length;
+      count.textContent = month.length ? "✓ " + L.count + " " + n + "/" + month.length : "";
     }
     document.querySelectorAll("[data-vid]").forEach(function (e) {
       var on = !!watched[e.getAttribute("data-vid")];
@@ -279,14 +289,20 @@
     });
   }
 
-  function yearRange() {
-    var min = today.y - 1, max = today.y + 1;
+  // 表示する月の一覧（通し番号 = 年*12+月-1）。動画が1本もない月は飛ばす。
+  // 今月だけは「今日」に戻れるように常に含める。
+  function monthKeys() {
+    var now = jst(Date.now()), set = {};
+    set[now.y * 12 + now.m - 1] = true;
     (items || []).forEach(function (it) {
-      var y = jst(new Date(it.date).getTime()).y;
-      if (y < min) min = y;
-      if (y > max) max = y;
+      var p = jst(new Date(it.date).getTime());
+      set[p.y * 12 + p.m - 1] = true;
     });
-    return { min: min, max: max };
+    return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+  }
+  function showKey(k) {
+    view = { y: Math.floor(k / 12), m: k % 12 + 1 };
+    render();
   }
 
   function el(tag, cls, txt) {
@@ -413,22 +429,28 @@
     var grid = $id("calGrid");
     if (!grid) return;
     var L = text();
-    var range = yearRange();
+    var keys = monthKeys(), here = view.y * 12 + view.m - 1;
 
     $id("calHeading").textContent = L.title;
     $id("calHint").textContent = L.hint;
     $id("calToday").textContent = L.today;
     $id("calPrev").setAttribute("aria-label", L.prev);
     $id("calNext").setAttribute("aria-label", L.next);
-    $id("calPrev").disabled = view.y <= range.min && view.m === 1;
-    $id("calNext").disabled = view.y >= range.max && view.m === 12;
+    $id("calPrev").disabled = here <= keys[0];
+    $id("calNext").disabled = here >= keys[keys.length - 1];
 
     var ys = $id("calYear"), ms = $id("calMonth");
     ys.innerHTML = "";
-    for (var y = range.min; y <= range.max; y++) ys.add(new Option(L.year(y), y));
+    var years = [], months = [];
+    keys.forEach(function (k) {
+      var y = Math.floor(k / 12);
+      if (years.indexOf(y) === -1) years.push(y);
+      if (y === view.y) months.push(k % 12 + 1);
+    });
+    years.forEach(function (y) { ys.add(new Option(L.year(y), y)); });
     ys.value = view.y;
     ms.innerHTML = "";
-    for (var m = 1; m <= 12; m++) ms.add(new Option(L.month(m), m));
+    months.forEach(function (m) { ms.add(new Option(L.month(m), m)); });
     ms.value = view.m;
 
     $id("calNote").textContent = L.note;
@@ -436,6 +458,24 @@
     var sw = $id("calAuto");
     sw.textContent = autoCheck ? L.on : L.off;
     sw.setAttribute("aria-pressed", autoCheck ? "true" : "false");
+
+    $id("calToday2").textContent = L.today;
+    ["calPrev", "calNext"].forEach(function (id) {
+      $id(id + "2").disabled = $id(id).disabled;
+      $id(id + "2").setAttribute("aria-label", $id(id).getAttribute("aria-label"));
+    });
+    ["calYear", "calMonth"].forEach(function (id) {
+      $id(id + "2").innerHTML = $id(id).innerHTML;
+      $id(id + "2").value = $id(id).value;
+    });
+    if (!saving) { $id("calSave").textContent = L.save; $id("calSavePlain").textContent = L.savePlain; }
+
+    // コラボ配信の注意書きは、該当する動画がある月にだけ出す
+    var note = $id("calCollab");
+    note.textContent = L.collab;
+    note.hidden = !monthItems(view.y, view.m).some(function (it) {
+      return /第[五5]人格|identityv/i.test(it.title) && it.title.indexOf("アーカイブ") !== -1;
+    });
 
     var week = $id("calWeek");
     week.innerHTML = "";
@@ -539,10 +579,200 @@
     spotTimer = setTimeout(function () { cell.classList.remove("cal-day--spot"); }, 3000);
   }
 
+  // 前後の「動画がある月」へ移動する
   function move(delta) {
-    var t = new Date(Date.UTC(view.y, view.m - 1 + delta, 1));
-    view = { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1 };
-    render();
+    var here = view.y * 12 + view.m - 1;
+    var list = monthKeys().filter(function (k) { return delta > 0 ? k > here : k < here; });
+    if (list.length) showKey(delta > 0 ? list[0] : list[list.length - 1]);
+  }
+
+  // 年を選んだら、その年の中で今の月にいちばん近い「動画がある月」を表示する
+  function pickYear(y) {
+    var want = y * 12 + view.m - 1;
+    var list = monthKeys().filter(function (k) { return Math.floor(k / 12) === y; });
+    list.sort(function (a, b) { return Math.abs(a - want) - Math.abs(b - want); });
+    if (list.length) showKey(list[0]);
+  }
+
+  function monthItems(y, m) {
+    return (items || []).filter(function (it) { var p = jst(new Date(it.date).getTime()); return p.y === y && p.m === m; });
+  }
+
+  /* ── 表示中の月を画像にして保存する ───────────────────────── */
+  var saving = false;
+
+  function loadImage(src) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.crossOrigin = "anonymous";   // canvas に描いて書き出すために必要
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
+    });
+  }
+
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function clipText(g, str, max) {
+    if (g.measureText(str).width <= max) return str;
+    var chars = Array.from(str);
+    while (chars.length && g.measureText(chars.join("") + "…").width > max) chars.pop();
+    return chars.join("") + "…";
+  }
+
+  function drawCalendar(withChecks) {
+    var L = text(), y = view.y, m = view.m, list = monthItems(y, m);
+    var marks = withChecks ? readWatched() : {};
+    var byDay = {};
+    list.forEach(function (it) { var d = jst(new Date(it.date).getTime()).d; (byDay[d] = byDay[d] || []).push(it); });
+    return Promise.all(list.map(function (it) {
+      // 画面で読み込んだ画像のキャッシュ（CORSなし）と混ざらないように別のURLにする
+      return loadImage("https://i.ytimg.com/vi/" + encodeURIComponent(it.id) + "/mqdefault.jpg?save=1");
+    })).then(function (images) {
+      var thumbs = {};
+      list.forEach(function (it, i) { thumbs[it.id] = images[i]; });
+
+      var PAD = 30, GAP = 8, CW = 200, TW = CW - 12, TH = Math.round(TW * 9 / 16), ITEM = TH + 30;
+      var W = PAD * 2 + CW * 7 + GAP * 6, HEAD = 120, WEEK = 34, FOOT = 50;
+      var first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+      var days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      var rows = Math.ceil((first + days) / 7), heights = [];
+      for (var r = 0; r < rows; r++) {
+        var most = 0;
+        for (var c = 0; c < 7; c++) { var d0 = r * 7 + c - first + 1; if (byDay[d0]) most = Math.max(most, byDay[d0].length); }
+        heights.push(Math.max(96, 34 + most * ITEM));
+      }
+      var H = HEAD + WEEK + heights.reduce(function (a, b) { return a + b + GAP; }, 0) + FOOT;
+      var cv = document.createElement("canvas");
+      cv.width = W;
+      cv.height = H;
+      var g = cv.getContext("2d");
+      var FONT = "'DotGothic16', 'Noto Sans JP', sans-serif";
+      var monthComplete = withChecks && monthDone(y, m);
+
+      g.fillStyle = "#151216";
+      g.fillRect(0, 0, W, H);
+      g.textBaseline = "middle";
+      g.textAlign = "left";
+      g.fillStyle = "#fff";
+      g.font = "bold 40px " + FONT;
+      g.fillText(L.year(y) + " " + L.month(m) + (monthComplete ? " 👑" : ""), PAD, 58);
+      g.font = "18px " + FONT;
+      g.fillStyle = "#ff9fd0";
+      g.fillText("遊アーカイブ⋈🦝　御手洗 遊", PAD, 98);
+      if (withChecks) {
+        var n = list.filter(function (it) { return !!marks[it.id]; }).length;
+        g.textAlign = "right";
+        g.font = "bold 34px " + FONT;
+        g.fillStyle = "#ff5fae";
+        g.fillText("✓ " + L.count + " " + n + "/" + list.length, W - PAD, 62);
+      }
+
+      g.textAlign = "center";
+      g.font = "bold 18px " + FONT;
+      L.week.forEach(function (w, i) {
+        g.fillStyle = i === 0 ? "#ff8a9d" : i === 6 ? "#8ab8ff" : "#aaa";
+        g.fillText(w, PAD + i * (CW + GAP) + CW / 2, HEAD + WEEK / 2);
+      });
+
+      var top = HEAD + WEEK;
+      for (var row = 0; row < rows; row++) {
+        for (var col = 0; col < 7; col++) {
+          var d = row * 7 + col - first + 1;
+          if (d < 1 || d > days) continue;
+          var x = PAD + col * (CW + GAP), items_ = byDay[d] || [];
+          var done = withChecks && items_.length > 0 && items_.every(function (it) { return canCheck(it) && !!marks[it.id]; });
+          roundRect(g, x, top, CW, heights[row], 12);
+          g.fillStyle = "#1f1b21";
+          g.fill();
+          g.lineWidth = done ? 3 : 1;
+          g.strokeStyle = done ? "#ff7abf" : "rgba(255,122,191,.2)";
+          g.stroke();
+          g.textAlign = "left";
+          g.font = "bold 18px " + FONT;
+          g.fillStyle = done ? "#ff5fae" : items_.length ? "#fff" : "rgba(255,255,255,.25)";
+          g.fillText(String(d), x + 10, top + 18);
+
+          items_.forEach(function (it, i) {
+            var tx = x + 6, ty = top + 32 + i * ITEM, on = !!marks[it.id], img = thumbs[it.id];
+            g.save();
+            roundRect(g, tx, ty, TW, TH, 8);
+            g.clip();
+            g.fillStyle = "#333";
+            g.fillRect(tx, ty, TW, TH);
+            g.globalAlpha = on ? 0.75 : 1;
+            if (img) g.drawImage(img, tx, ty, TW, TH);
+            g.restore();
+            if (on) {
+              var bx = tx + TW - 15, by = ty + TH - 15;
+              g.beginPath();
+              g.arc(bx, by, 11, 0, Math.PI * 2);
+              g.fillStyle = "#ff5fae";
+              g.fill();
+              g.lineWidth = 1.5;
+              g.strokeStyle = "#fff";
+              g.stroke();
+              g.textAlign = "center";
+              g.fillStyle = "#fff";
+              g.font = "bold 14px sans-serif";
+              g.fillText("✓", bx, by + 1);
+            }
+            g.textAlign = "left";
+            g.font = "13px sans-serif";
+            g.fillStyle = "#eee";
+            g.fillText(clipText(g, (it.members ? "[" + L.members + "] " : "") + it.title, TW), tx, ty + TH + 14);
+          });
+        }
+        top += heights[row] + GAP;
+      }
+      if (monthComplete) {
+        g.lineWidth = 8;
+        g.strokeStyle = "#ff7abf";
+        g.strokeRect(4, 4, W - 8, H - 8);
+      }
+      return cv;
+    });
+  }
+
+  function saveImage(withChecks) {
+    if (saving || items === null) return;
+    saving = true;
+    var L = text(), button = $id(withChecks ? "calSave" : "calSavePlain");
+    var name = "asobu-calendar-" + view.y + "-" + ("0" + view.m).slice(-2) + (withChecks ? "" : "-nocheck") + ".png";
+    button.textContent = L.saving;
+    function finish() { saving = false; render(); }
+    drawCalendar(withChecks).then(function (cv) {
+      return new Promise(function (resolve, reject) {
+        cv.toBlob(function (b) { if (b) resolve(b); else reject(new Error("toBlob failed")); }, "image/png");
+      });
+    }).then(function (blob) {
+      // スマホは共有メニュー（写真に保存できる）、PCはそのままダウンロード
+      var file = window.File ? new File([blob], name, { type: "image/png" }) : null;
+      if (file && window.matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file] }).catch(function (e) {
+          if (e && e.name !== "AbortError") download(blob, name);
+        });
+      }
+      download(blob, name);
+    }).then(finish, function () { finish(); window.alert(L.saveError); });
+  }
+
+  function download(blob, name) {
+    var a = el("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
   }
 
   window.renderScheduleCalendar = function () {
@@ -561,9 +791,16 @@
     if (e.key === WATCHED_KEY) { watched = readWatched(); refreshMarks(); }
     if (e.key === AUTO_KEY) { autoCheck = e.newValue !== "0"; render(); }
   });
+  ["Prev", "Next", "Today"].forEach(function (k) {
+    $id("cal" + k + "2").addEventListener("click", function () { $id("cal" + k).click(); });
+  });
+  $id("calYear2").addEventListener("change", function () { pickYear(Number(this.value)); });
+  $id("calMonth2").addEventListener("change", function () { view.m = Number(this.value); render(); });
+  $id("calSave").addEventListener("click", function () { saveImage(true); });
+  $id("calSavePlain").addEventListener("click", function () { saveImage(false); });
   $id("calPrev").addEventListener("click", function () { move(-1); });
   $id("calNext").addEventListener("click", function () { move(1); });
-  $id("calYear").addEventListener("change", function () { view.y = Number(this.value); render(); });
+  $id("calYear").addEventListener("change", function () { pickYear(Number(this.value)); });
   $id("calMonth").addEventListener("change", function () { view.m = Number(this.value); render(); });
   $id("calToday").addEventListener("click", function () { var n = jst(Date.now()); view = { y: n.y, m: n.m }; render(); spotToday(); });
 

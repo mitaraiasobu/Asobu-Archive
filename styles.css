@@ -4790,3 +4790,12 @@ body.no-anim .cal-pop__thumb::before,body.no-anim .cal-pop__thumb::after{animati
 .tabs{touch-action:pan-x;user-select:none;-webkit-user-select:none}
 .tabs .tab{-webkit-user-drag:none}
 .tabs.is-dragging,.tabs.is-dragging .tab{cursor:grabbing}
+
+/* チェック数・下部の操作ボタン・画像保存 */
+.cal-count{text-align:right;font-weight:900;color:#ff9fd0;font-size:15px;margin:0 4px 6px;min-height:1.4em}
+.cal-nav--bottom{margin:14px 0 0}
+.cal-save{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cal-save__btn{min-height:44px;padding:0 18px;border-radius:12px;cursor:pointer;font:inherit;font-weight:900;color:#fff;background:#ff5fae;border:1px solid #ff5fae}
+.cal-save__btn--plain{background:#1f1f25;border-color:rgba(255,122,191,.4)}
+.cal-collab{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,122,191,.35);background:rgba(255,122,191,.08);font-size:13px;line-height:1.7;white-space:pre-line}
+.cal-collab[hidden]{display:none}

@@ -2,8 +2,8 @@
 """YouTubeチャンネルの「配信予定（upcoming）」を schedule.json に、
 過去の配信・動画・ショートの一覧を archive.json（カレンダー用）に書き出す。
 GitHub Actions から定期実行される。APIキーは環境変数 YOUTUBE_API_KEY から読む。"""
-import json, os, sys, urllib.parse, urllib.request
-from datetime import datetime, timezone
+import io, json, os, re, sys, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
 
 HANDLE = os.environ.get("YT_HANDLE", "MitaraiAsobu")
 KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
@@ -57,6 +57,103 @@ def fetch_channel(channel_id):
     return data
 
 
+# ── 同じ時刻に流した配信（横と縦など）は1本にまとめる ─────────────────
+JST = timezone(timedelta(hours=9))
+SAME_START_SEC = 10 * 60       # 開始の差がこれ以内なら「同じ時刻の配信」
+SAME_END_SEC = 5 * 60          # 終了の差がこれ以内でも「同じ時刻の配信」
+SAME_LENGTH_SEC = 10 * 60      # 長さの差がこれ以上なら、長いほうを残す
+VERTICAL_SCORE = 2.5           # これ以上なら縦配信（実データで横は1.7以下、縦は3以上）
+
+
+def parse_time(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def vertical_score(video_id):
+    """YouTubeが自動で切り出した画像に、縦配信特有の左右の帯の境目があるかを数値にする。"""
+    from PIL import Image, ImageChops
+    scores = []
+    for n in (1, 2, 3):
+        url = "https://i.ytimg.com/vi/%s/mq%d.jpg" % (video_id, n)
+        with urllib.request.urlopen(url, timeout=30) as r:
+            im = Image.open(io.BytesIO(r.read())).convert("L")
+        w, h = im.size
+        # 隣り合う列の明るさの差（列ごとの平均）
+        diff = ImageChops.difference(im.crop((1, 0, w, h)), im.crop((0, 0, w - 1, h)))
+        col = list(diff.resize((w - 1, 1), Image.BOX).tobytes())
+        median = sorted(col)[len(col) // 2]
+        # 16:9の画面の中央に9:16を置くと、境目は横幅の34.18%と65.82%
+        edges = [max(col[round(w * f) - 3:round(w * f) + 2]) for f in (0.3418, 0.6582)]
+        scores.append(min(edges) / (median + 1))
+    return sorted(scores)[1]
+
+
+def is_vertical(video_id, cache):
+    if video_id not in cache:
+        try:
+            cache[video_id] = vertical_score(video_id) >= VERTICAL_SCORE
+        except Exception as e:  # 判定できないときは記録せず、次回もう一度試す
+            print("縦配信の判定をスキップ %s: %s" % (video_id, e), file=sys.stderr)
+            return False
+    return cache[video_id]
+
+
+def is_pov_archive(title):
+    """第五人格のコラボで「アーカイブ」と付くものは遊目線の映像なので、同時刻でも必ず残す。"""
+    return "アーカイブ" in title and re.search(r"第[五5]人格|identityv", title, re.I) is not None
+
+
+def tate_title(title):
+    t = title.strip()
+    return t.startswith("縦") or t.endswith("縦")
+
+
+def same_time(first, x):
+    """x（first 以降に開始）が first と同じ時刻の配信か。
+    時間が重なっていて、開始の差が10分以内、または終了がほぼ同時（途中から別の画面を足した場合）。"""
+    start = parse_time(x["start"])
+    if first["end"] and start >= parse_time(first["end"]):
+        return False
+    if (start - parse_time(first["start"])).total_seconds() <= SAME_START_SEC:
+        return True
+    return bool(first["end"] and x["end"]) \
+        and abs((parse_time(x["end"]) - parse_time(first["end"])).total_seconds()) <= SAME_END_SEC
+
+
+def duplicate_ids(streams, cache):
+    """非表示にする動画IDを返す。
+    対象は「同じ時刻に配信していた生配信」（時間が重なっていて、開始か終了がほぼ同じ）。タイトルは問わない。
+    長さが10分以上違えば長いほう、そうでなければ横配信（分からなければ先に始まったほう）を残す。
+    streams の各要素は {id, title, start, end(終了前はNone)}。"""
+    clusters, first = [], None
+    for x in sorted(streams, key=lambda x: (parse_time(x["start"]), x["id"])):
+        if is_pov_archive(x["title"]):
+            continue
+        start = parse_time(x["start"])
+        if first and same_time(first, x):
+            clusters[-1].append(x)
+        else:
+            clusters.append([x])
+            first = x
+    hidden = set()
+    for cl in clusters:
+        if len(cl) < 2:
+            continue
+        candidates = cl
+        finished = all(x["end"] for x in cl)
+        if finished:
+            length = {x["id"]: (parse_time(x["end"]) - parse_time(x["start"])).total_seconds() for x in cl}
+            longest = max(length.values())
+            candidates = [x for x in cl if longest - length[x["id"]] < SAME_LENGTH_SEC]
+        # タイトルに「縦」と書いてあるものは後回し
+        candidates = [x for x in candidates if not tate_title(x["title"])] or candidates
+        keep = candidates[0]
+        if len(candidates) > 1 and finished:
+            keep = next((x for x in candidates if not is_vertical(x["id"], cache)), candidates[0])
+        hidden |= {x["id"] for x in cl if x is not keep}
+    return hidden
+
+
 def playlist_ids(playlist_id):
     """再生リストの全動画ID（50件ずつ最後まで）。"""
     ids, token = [], ""
@@ -73,10 +170,12 @@ def playlist_ids(playlist_id):
 def fetch_archive(channel_id):
     """投稿した全部の動画（生配信・動画・ショート）を日付つきで返す。"""
     ids = playlist_ids("UU" + channel_id[2:])
-    previous = []
+    previous, cache = [], {}
     try:
         with open(ARCHIVE_OUT, encoding="utf-8") as f:
-            previous = json.load(f).get("items", [])
+            old = json.load(f)
+            previous = old.get("items", [])
+            cache = old.get("vertical", {})  # 縦配信かどうかの判定結果（再取得しないため）
     except (FileNotFoundError, ValueError):
         pass
     try:
@@ -86,7 +185,7 @@ def fetch_archive(channel_id):
         members = {i["id"] for i in previous if i.get("members")}
     all_ids = list(dict.fromkeys(ids + sorted(members)))
 
-    items = []
+    items, streams = [], []
     now = datetime.now(timezone.utc)
     for n in range(0, len(all_ids), 50):
         r = api("videos", part="snippet,liveStreamingDetails,status", id=",".join(all_ids[n:n + 50]))
@@ -110,8 +209,14 @@ def fetch_archive(channel_id):
             if v["id"] in members:
                 item["members"] = True
             items.append(item)
+            if actual or upcoming and planned:  # 生配信だけを重複チェックの対象にする
+                streams.append({"id": v["id"], "title": sn["title"], "start": actual or planned,
+                                "end": d.get("actualEndTime")})
+    hidden = duplicate_ids(streams, cache)
+    items = [i for i in items if i["id"] not in hidden]
     items.sort(key=lambda x: (x["date"], x["id"]))
-    return {"items": items}
+    print("重複（同じ配信の縦版など）を非表示: %d 件" % len(hidden))
+    return {"items": items, "vertical": dict(sorted(cache.items()))}
 
 
 def main():
@@ -184,6 +289,9 @@ def main():
                 item["members"] = True
             items.append(item)
     items.sort(key=lambda x: x["start"])
+    hidden = duplicate_ids([{"id": i["id"], "title": i["title"], "start": i.get("actualStart") or i["start"],
+                             "end": None} for i in items], {})
+    items = [i for i in items if i["id"] not in hidden]
     data = {"channelId": channel_id, "items": items[:MAX_ITEMS]}
 
     changed = write_if_changed(OUT, data)
