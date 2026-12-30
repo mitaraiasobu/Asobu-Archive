@@ -4799,3 +4799,37 @@ body.no-anim .cal-pop__thumb::before,body.no-anim .cal-pop__thumb::after{animati
 .cal-save__btn--plain{background:#1f1f25;border-color:rgba(255,122,191,.4)}
 .cal-collab{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,122,191,.35);background:rgba(255,122,191,.08);font-size:13px;line-height:1.7;white-space:pre-line}
 .cal-collab[hidden]{display:none}
+
+/* スマホ：一言コメントの吹き出しはアイコンの上に出して、横幅を広く使う */
+@media (max-width: 600px) {
+  .sp-wish__body { flex-direction: column-reverse; align-items: flex-start; gap: 12px; margin: 12px 0; }
+  .sp-wish__bubble-wrap { max-width: 100%; margin-top: 0; }
+  .sp-wish__bubble { border-radius: 14px; }
+  .sp-wish__bubble::before {
+    left: 35px; top: auto; bottom: -8px;
+    border-left: 7px solid transparent; border-right: 7px solid transparent;
+    border-top: 8px solid rgba(255,121,176,.35); border-bottom: 0;
+  }
+}
+
+/* 今月まとめてチェック／解除と、その確認 */
+.cal-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:0 4px 8px}
+.cal-bar .cal-count{margin:0 0 0 auto}
+.cal-bulk{min-height:36px;padding:0 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;font-weight:900;color:#fff;background:#ff5fae;border:1px solid #ff5fae}
+.cal-bulk.is-off{background:#1f1f25;border-color:rgba(255,122,191,.4)}
+.cal-bulk[hidden]{display:none}
+.cal-ask{position:fixed;inset:0;z-index:9600;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.cal-ask__panel{width:100%;max-width:360px;padding:22px 18px;border-radius:16px;background:#1f1b21;border:1px solid rgba(255,122,191,.45);text-align:center}
+.cal-ask__text{margin:0 0 18px;font-weight:900;line-height:1.8;white-space:pre-line;color:#fff}
+.cal-ask__row{display:flex;gap:10px}
+.cal-ask__btn{flex:1;min-height:46px;border-radius:12px;cursor:pointer;font:inherit;font-weight:900;color:#fff;background:#33303a;border:1px solid rgba(255,255,255,.2)}
+.cal-ask__btn--yes{background:#ff5fae;border-color:#ff5fae}
+.cal-ask__btn:disabled{opacity:.45;cursor:default}
+
+/* スマホ：‹ 年 月 › 今日 を1行に収める */
+@media (max-width: 600px) {
+  .cal-nav { flex-wrap: nowrap; gap: 4px; }
+  .cal-nav .cal-nav__btn { min-width: 36px; padding: 0; flex: none; font-size: 20px; display: inline-flex; align-items: center; justify-content: center; }
+  .cal-nav .cal-nav__select { min-width: 0; padding: 0 4px; font-size: 13px; }
+  .cal-nav .cal-nav__today { flex: none; padding: 0 10px; font-size: 13px; white-space: nowrap; }
+}

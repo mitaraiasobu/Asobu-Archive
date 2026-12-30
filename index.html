@@ -245,7 +245,7 @@
       <div class="card cal-card">
         <div class="card__head">
           <h2 id="calHeading">📆 カレンダー</h2>
-          <span class="muted" id="calHint"></span>
+          
         </div>
         <div class="cal-nav">
           <button type="button" class="btn cal-nav__btn" id="calPrev">‹</button>
@@ -259,7 +259,10 @@
           <button type="button" class="cal-auto__switch" id="calAuto"></button>
         </div>
         <p class="cal-collab" id="calCollab" hidden></p>
-        <div class="cal-count" id="calCount"></div>
+        <div class="cal-bar">
+          <button type="button" class="cal-bulk" id="calBulk" hidden></button>
+          <div class="cal-count" id="calCount"></div>
+        </div>
         <div class="cal-grid cal-week" id="calWeek"></div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-nav cal-nav--bottom">

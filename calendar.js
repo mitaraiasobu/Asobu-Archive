@@ -6,9 +6,9 @@
    ───────────────────────────────────────────────────────────── */
 (function () {
   var TEXT = {
-    ja: { title: "📆 カレンダー", hint: "配信・動画・ショートを日ごとに表示（日本時間）", today: "今日", week: ["日","月","火","水","木","金","土"], live: "配信中", members: "メン限", year: function (y) { return y + "年"; }, month: function (m) { return m + "月"; }, day: function (m, d) { return m + "月" + d + "日"; }, prev: "前の月", next: "次の月", close: "閉じる", collab: "※第五人格のコラボ配信でタイトルに「アーカイブ」と書いてあるものは、遊目線のゲームプレイ映像です。\n「アーカイブ」と書いていないものは、配信の最後に30分雑談があります。", count: "チェック", save: "📷 画像を保存（チェックあり）", savePlain: "画像を保存（チェックなし）", saving: "画像を作成中…", saveError: "画像を作れませんでした。もう一度お試しください。", doneDay: function (m, d) { return m + "月" + d + "日 コンプリート！"; }, doneMonth: function (y, m) { return y + "年" + m + "月 コンプリート！"; }, doneYear: function (y) { return y + "年 全部コンプリート！"; }, thanks: { day: "いっぱい見てくれてありがとう🤍", month: "ひと月まるごと寿命献上🤍", year: "一年ぶんの寿命、たしかに受け取ったよ🤍" }, auto: "動画を開いたら自動でチェック", on: "ON", off: "OFF", check: "視聴済みにする", uncheck: "視聴済みを外す", note: "視聴済みのチェックは、お使いのブラウザ（localStorage）に保存しています。\n「Cookieとサイトデータ」を削除すると消えてしまうのでご注意ください。" },
-    en: { title: "📆 Calendar", hint: "Streams, videos and Shorts by day (JST)", today: "Today", week: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], live: "LIVE", members: "Members", year: function (y) { return String(y); }, month: function (m) { return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]; }, day: function (m, d) { return m + "/" + d; }, prev: "Previous month", next: "Next month", close: "Close", collab: "* Identity V collab videos with “アーカイブ” (archive) in the title are gameplay from Asobu’s point of view.\nThose without it have 30 minutes of chatting at the end of the stream.", count: "Watched", save: "📷 Save image (with checks)", savePlain: "Save image (no checks)", saving: "Creating image…", saveError: "Could not create the image. Please try again.", doneDay: function (m, d) { return m + "/" + d + " complete!"; }, doneMonth: function (y, m) { return TEXT.en.month(m) + " " + y + " complete!"; }, doneYear: function (y) { return "All of " + y + " complete!"; }, thanks: { day: "Thanks for watching 🤍", month: "A whole month with me 🤍", year: "A whole year with me 🤍" }, auto: "Auto-check videos I open", on: "ON", off: "OFF", check: "Mark as watched", uncheck: "Unmark as watched", note: "Watched marks are saved in this browser (localStorage).\nPlease note that deleting \"Cookies and site data\" will erase them." },
-    ko: { title: "📆 캘린더", hint: "방송·영상·쇼츠를 날짜별로 표시 (일본 시간)", today: "오늘", week: ["일","월","화","수","목","금","토"], live: "방송 중", members: "멤버십", year: function (y) { return y + "년"; }, month: function (m) { return m + "월"; }, day: function (m, d) { return m + "월 " + d + "일"; }, prev: "이전 달", next: "다음 달", close: "닫기", collab: "※제5인격 콜라보 방송 중 제목에 「アーカイブ」(아카이브)라고 적힌 영상은 아소부 시점의 게임 플레이 영상이에요.\n「アーカイブ」가 없는 영상은 방송 마지막에 30분 잡담이 있어요.", count: "체크", save: "📷 이미지 저장 (체크 포함)", savePlain: "이미지 저장 (체크 없음)", saving: "이미지 만드는 중…", saveError: "이미지를 만들지 못했어요. 다시 시도해 주세요.", doneDay: function (m, d) { return m + "월 " + d + "일 컴플리트!"; }, doneMonth: function (y, m) { return y + "년 " + m + "월 컴플리트!"; }, doneYear: function (y) { return y + "년 전부 컴플리트!"; }, thanks: { day: "많이 봐줘서 고마워🤍", month: "한 달을 함께해줘서 고마워🤍", year: "일 년을 함께해줘서 고마워🤍" }, auto: "영상을 열면 자동으로 체크", on: "ON", off: "OFF", check: "시청 완료로 표시", uncheck: "시청 완료 해제", note: "시청 체크는 사용 중인 브라우저(localStorage)에 저장돼요.\n\"쿠키 및 사이트 데이터\"를 삭제하면 사라지니 주의해 주세요." }
+    ja: { title: "📆 カレンダー", hint: "配信・動画・ショートを日ごとに表示（日本時間）", today: "今日", week: ["日","月","火","水","木","金","土"], live: "配信中", members: "メン限", year: function (y) { return y + "年"; }, month: function (m) { return m + "月"; }, day: function (m, d) { return m + "月" + d + "日"; }, prev: "前の月", next: "次の月", close: "閉じる", yes: "はい", no: "いいえ", bulkOn: "今月全てにチェック", bulkOff: "今月全てチェック解除", askOn: ["本当に全てにチェックしますか？\n元に戻せません。", "本当の本当に全てにチェックしますか？\n元に戻せません。"], askOff: ["本当に全てのチェックを解除しますか？\n元に戻せません。", "本当の本当に全てのチェックを解除しますか？\n元に戻せません。"], collab: "※第五人格のコラボ配信でタイトルに「アーカイブ」と書いてあるものは、遊目線のゲームプレイ映像です。\n「アーカイブ」と書いていないものは、配信の最後に30分雑談があります。", count: "チェック", save: "📷 画像を保存（チェックあり）", savePlain: "画像を保存（チェックなし）", saving: "画像を作成中…", saveError: "画像を作れませんでした。もう一度お試しください。", doneDay: function (m, d) { return m + "月" + d + "日 コンプリート！"; }, doneMonth: function (y, m) { return y + "年" + m + "月 コンプリート！"; }, doneYear: function (y) { return y + "年 全部コンプリート！"; }, thanks: { day: "いっぱい見てくれてありがとう🤍", month: "ひと月まるごと寿命献上🤍", year: "一年ぶんの寿命、たしかに受け取ったよ🤍" }, auto: "動画を開いたら自動でチェック", on: "ON", off: "OFF", check: "視聴済みにする", uncheck: "視聴済みを外す", note: "視聴済みのチェックは、お使いのブラウザ（localStorage）に保存しています。\n「Cookieとサイトデータ」を削除すると消えてしまうのでご注意ください。" },
+    en: { title: "📆 Calendar", hint: "Streams, videos and Shorts by day (JST)", today: "Today", week: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], live: "LIVE", members: "Members", year: function (y) { return String(y); }, month: function (m) { return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]; }, day: function (m, d) { return m + "/" + d; }, prev: "Previous month", next: "Next month", close: "Close", yes: "Yes", no: "No", bulkOn: "Check all this month", bulkOff: "Uncheck all this month", askOn: ["Check everything?\nThis cannot be undone.", "Are you really, really sure you want to check everything?\nThis cannot be undone."], askOff: ["Uncheck everything?\nThis cannot be undone.", "Are you really, really sure you want to uncheck everything?\nThis cannot be undone."], collab: "* Identity V collab videos with “アーカイブ” (archive) in the title are gameplay from Asobu’s point of view.\nThose without it have 30 minutes of chatting at the end of the stream.", count: "Watched", save: "📷 Save image (with checks)", savePlain: "Save image (no checks)", saving: "Creating image…", saveError: "Could not create the image. Please try again.", doneDay: function (m, d) { return m + "/" + d + " complete!"; }, doneMonth: function (y, m) { return TEXT.en.month(m) + " " + y + " complete!"; }, doneYear: function (y) { return "All of " + y + " complete!"; }, thanks: { day: "Thanks for watching 🤍", month: "A whole month with me 🤍", year: "A whole year with me 🤍" }, auto: "Auto-check videos I open", on: "ON", off: "OFF", check: "Mark as watched", uncheck: "Unmark as watched", note: "Watched marks are saved in this browser (localStorage).\nPlease note that deleting \"Cookies and site data\" will erase them." },
+    ko: { title: "📆 캘린더", hint: "방송·영상·쇼츠를 날짜별로 표시 (일본 시간)", today: "오늘", week: ["일","월","화","수","목","금","토"], live: "방송 중", members: "멤버십", year: function (y) { return y + "년"; }, month: function (m) { return m + "월"; }, day: function (m, d) { return m + "월 " + d + "일"; }, prev: "이전 달", next: "다음 달", close: "닫기", yes: "네", no: "아니요", bulkOn: "이번 달 모두 체크", bulkOff: "이번 달 체크 모두 해제", askOn: ["정말 모두 체크할까요?\n되돌릴 수 없어요.", "정말 정말로 모두 체크할까요?\n되돌릴 수 없어요."], askOff: ["정말 체크를 모두 해제할까요?\n되돌릴 수 없어요.", "정말 정말로 체크를 모두 해제할까요?\n되돌릴 수 없어요."], collab: "※제5인격 콜라보 방송 중 제목에 「アーカイブ」(아카이브)라고 적힌 영상은 아소부 시점의 게임 플레이 영상이에요.\n「アーカイブ」가 없는 영상은 방송 마지막에 30분 잡담이 있어요.", count: "체크", save: "📷 이미지 저장 (체크 포함)", savePlain: "이미지 저장 (체크 없음)", saving: "이미지 만드는 중…", saveError: "이미지를 만들지 못했어요. 다시 시도해 주세요.", doneDay: function (m, d) { return m + "월 " + d + "일 컴플리트!"; }, doneMonth: function (y, m) { return y + "년 " + m + "월 컴플리트!"; }, doneYear: function (y) { return y + "년 전부 컴플리트!"; }, thanks: { day: "많이 봐줘서 고마워🤍", month: "한 달을 함께해줘서 고마워🤍", year: "일 년을 함께해줘서 고마워🤍" }, auto: "영상을 열면 자동으로 체크", on: "ON", off: "OFF", check: "시청 완료로 표시", uncheck: "시청 완료 해제", note: "시청 체크는 사용 중인 브라우저(localStorage)에 저장돼요.\n\"쿠키 및 사이트 데이터\"를 삭제하면 사라지니 주의해 주세요." }
   };
 
   function $id(id) { return document.getElementById(id); }
@@ -55,6 +55,69 @@
     if (after.year) keys.push(String(p.y));
     markCelebrated(keys);
     if (level) whenVisible(function () { celebrate(level, p); });
+  }
+
+  function bulkTargets() {
+    return monthItems(view.y, view.m).filter(canCheck);
+  }
+  function allWatched(list) {
+    return list.length > 0 && list.every(function (it) { return !!watched[it.id]; });
+  }
+
+  // 表示中の月をまとめてチェック／解除する
+  function setMonth(list, on) {
+    if (!list.length) return;
+    var p = jst(new Date(list[0].date).getTime());
+    watched = readWatched();
+    var before = { month: monthDone(p.y, p.m), year: yearDone(p.y) };
+    list.forEach(function (it) {
+      if (!on) delete watched[it.id];
+      else if (!watched[it.id]) watched[it.id] = Date.now();
+    });
+    store(WATCHED_KEY, JSON.stringify(watched));
+    refreshMarks();
+    if (!on) return;
+    var level = !before.year && yearDone(p.y) ? "year" : !before.month && monthDone(p.y, p.m) ? "month" : null;
+    var keys = [];
+    if (monthDone(p.y, p.m)) keys.push(p.y + "-" + p.m);
+    if (yearDone(p.y)) keys.push(String(p.y));
+    markCelebrated(keys);
+    if (level) whenVisible(function () { celebrate(level, p); });
+  }
+
+  // 「はい／いいえ」の確認。はい を押したときだけ onYes を呼ぶ
+  function ask(message, L, onYes) {
+    closeAsk();
+    var box = el("div", "cal-ask"), panel = el("div", "cal-ask__panel"), row = el("div", "cal-ask__row");
+    panel.setAttribute("role", "alertdialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.appendChild(el("p", "cal-ask__text", message));
+    var yes = el("button", "cal-ask__btn cal-ask__btn--yes", L.yes);
+    var no = el("button", "cal-ask__btn", L.no);
+    yes.type = no.type = "button";
+    // 2回目の確認が出た直後の連打で通ってしまわないようにする
+    yes.disabled = true;
+    setTimeout(function () { yes.disabled = false; }, 600);
+    yes.addEventListener("click", function () { closeAsk(); onYes(); });
+    no.addEventListener("click", closeAsk);
+    box.addEventListener("click", function (e) { if (e.target === box) closeAsk(); });
+    row.appendChild(yes);
+    row.appendChild(no);
+    panel.appendChild(row);
+    box.appendChild(panel);
+    document.body.appendChild(box);
+    no.focus();
+  }
+  function closeAsk() {
+    document.querySelectorAll(".cal-ask").forEach(function (b) { b.remove(); });
+  }
+
+  function onBulk() {
+    closeSheet();
+    var L = text(), list = bulkTargets(), on = !allWatched(list), q = on ? L.askOn : L.askOff;
+    ask(q[0], L, function () {
+      ask(q[1], L, function () { setMonth(list, on); });
+    });
   }
 
   // 条件に合う動画が1本以上あって、全部チェック済みなら true
@@ -204,6 +267,14 @@
       });
       $id("calYear2").innerHTML = $id("calYear").innerHTML;
       $id("calYear2").value = view.y;
+    }
+    // 一括ボタン：表示中の月でチェックできる動画（未来の予定は除く）が全部チェック済みなら「解除」になる
+    var bulk = $id("calBulk");
+    if (bulk) {
+      var targets = bulkTargets();
+      bulk.hidden = !targets.length;
+      bulk.textContent = allWatched(targets) ? L.bulkOff : L.bulkOn;
+      bulk.classList.toggle("is-off", allWatched(targets));
     }
     var count = $id("calCount");
     if (count) {
@@ -432,7 +503,7 @@
     var keys = monthKeys(), here = view.y * 12 + view.m - 1;
 
     $id("calHeading").textContent = L.title;
-    $id("calHint").textContent = L.hint;
+    
     $id("calToday").textContent = L.today;
     $id("calPrev").setAttribute("aria-label", L.prev);
     $id("calNext").setAttribute("aria-label", L.next);
@@ -791,11 +862,29 @@
     if (e.key === WATCHED_KEY) { watched = readWatched(); refreshMarks(); }
     if (e.key === AUTO_KEY) { autoCheck = e.newValue !== "0"; render(); }
   });
+  // 下の操作ボタン：月によってカレンダーの高さが変わるので、
+  // 押したボタンが画面の同じ位置に残るようにスクロールを合わせる
+  function keepInPlace(node, change) {
+    var before = node.getBoundingClientRect().top;
+    change();
+    var diff = node.getBoundingClientRect().top - before;
+    if (diff) window.scrollBy({ top: diff, behavior: "instant" });
+  }
   ["Prev", "Next", "Today"].forEach(function (k) {
-    $id("cal" + k + "2").addEventListener("click", function () { $id("cal" + k).click(); });
+    var button = $id("cal" + k + "2");
+    button.addEventListener("click", function () {
+      keepInPlace(button, function () { $id("cal" + k).click(); });
+    });
   });
-  $id("calYear2").addEventListener("change", function () { pickYear(Number(this.value)); });
-  $id("calMonth2").addEventListener("change", function () { view.m = Number(this.value); render(); });
+  $id("calYear2").addEventListener("change", function () {
+    var select = this;
+    keepInPlace(select, function () { pickYear(Number(select.value)); });
+  });
+  $id("calMonth2").addEventListener("change", function () {
+    var select = this;
+    keepInPlace(select, function () { view.m = Number(select.value); render(); });
+  });
+  $id("calBulk").addEventListener("click", onBulk);
   $id("calSave").addEventListener("click", function () { saveImage(true); });
   $id("calSavePlain").addEventListener("click", function () { saveImage(false); });
   $id("calPrev").addEventListener("click", function () { move(-1); });
@@ -810,9 +899,10 @@
   mq.addEventListener("change", function (e) { compact = e.matches; closeSheet(); render(); });
   window.addEventListener("hashchange", function () {
     closeSheet();
+    closeAsk();
     if (location.hash === "#schedule") { window.scrollTo(0, 0); celebrateFinished(); }
   });
-  window.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeSheet(); closeAsk(); } });
   // 伸びた枠の外を押したら閉じる
   document.addEventListener("pointerdown", function (e) {
     var pop = document.querySelector(".cal-pop");
