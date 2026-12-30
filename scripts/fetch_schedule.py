@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""YouTubeチャンネルの「配信予定（upcoming）」を取得して schedule.json に書き出す。
+"""YouTubeチャンネルの「配信予定（upcoming）」を schedule.json に、
+過去の配信・動画・ショートの一覧を archive.json（カレンダー用）に書き出す。
 GitHub Actions から定期実行される。APIキーは環境変数 YOUTUBE_API_KEY から読む。"""
 import json, os, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone
@@ -9,9 +10,10 @@ KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "schedule.json")
 CHANNEL_OUT = os.path.join(ROOT, "channel.json")
+ARCHIVE_OUT = os.path.join(ROOT, "archive.json")
 MAX_ITEMS = 15
 # タイトルにこのいずれかが含まれる枠は表示しない
-EXCLUDE_TITLE_KEYWORDS = ["スケジュール＆フリーチャット"]
+EXCLUDE_TITLE_KEYWORDS = ["フリーチャット"]
 
 
 def api(path, **params):
@@ -53,6 +55,63 @@ def fetch_channel(channel_id):
     if not st.get("hiddenSubscriberCount"):
         data["subscriberCount"] = int(st.get("subscriberCount", 0))  # APIの仕様で上位3桁に丸められる
     return data
+
+
+def playlist_ids(playlist_id):
+    """再生リストの全動画ID（50件ずつ最後まで）。"""
+    ids, token = [], ""
+    while True:
+        r = api("playlistItems", part="contentDetails", playlistId=playlist_id,
+                maxResults=50, pageToken=token)
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])
+                if i.get("contentDetails", {}).get("videoId")]
+        token = r.get("nextPageToken")
+        if not token:
+            return ids
+
+
+def fetch_archive(channel_id):
+    """投稿した全部の動画（生配信・動画・ショート）を日付つきで返す。"""
+    ids = playlist_ids("UU" + channel_id[2:])
+    previous = []
+    try:
+        with open(ARCHIVE_OUT, encoding="utf-8") as f:
+            previous = json.load(f).get("items", [])
+    except (FileNotFoundError, ValueError):
+        pass
+    try:
+        members = set(playlist_ids("UUMO" + channel_id[2:]))
+    except Exception as e:  # 取れないときは前回の分を引き継ぐ
+        print("メンバー限定の一覧をスキップ: %s" % e, file=sys.stderr)
+        members = {i["id"] for i in previous if i.get("members")}
+    all_ids = list(dict.fromkeys(ids + sorted(members)))
+
+    items = []
+    now = datetime.now(timezone.utc)
+    for n in range(0, len(all_ids), 50):
+        r = api("videos", part="snippet,liveStreamingDetails,status", id=",".join(all_ids[n:n + 50]))
+        for v in r.get("items", []):
+            sn = v["snippet"]
+            if v.get("status", {}).get("privacyStatus") in ("private", "unlisted"):
+                continue  # 非公開・限定公開は載せない
+            if any(k in sn["title"] for k in EXCLUDE_TITLE_KEYWORDS):
+                continue
+            d = v.get("liveStreamingDetails", {})
+            actual = d.get("actualStartTime")
+            planned = d.get("scheduledStartTime")
+            upcoming = not actual and sn.get("liveBroadcastContent") == "upcoming"
+            if upcoming and planned:
+                if (now - datetime.fromisoformat(planned.replace("Z", "+00:00"))).total_seconds() > 3 * 3600:
+                    continue  # 予定のまま始まらなかった枠
+            item = {"id": v["id"], "title": sn["title"],
+                    "date": actual or planned or sn["publishedAt"]}
+            if upcoming:
+                item["upcoming"] = True
+            if v["id"] in members:
+                item["members"] = True
+            items.append(item)
+    items.sort(key=lambda x: (x["date"], x["id"]))
+    return {"items": items}
 
 
 def main():
@@ -134,6 +193,10 @@ def main():
     if ch:
         changed = write_if_changed(CHANNEL_OUT, ch)
         print("チャンネル情報: %s" % ("更新" if changed else "変更なし"))
+
+    archive = fetch_archive(channel_id)
+    changed = write_if_changed(ARCHIVE_OUT, archive)
+    print("カレンダー: %s (%d 件)" % ("更新" if changed else "変更なし", len(archive["items"])))
     return 0
 
 

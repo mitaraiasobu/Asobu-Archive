@@ -1,15 +1,16 @@
 {
   "tabs": {
+    "schedule": "カレンダー",
     "home": "ホーム",
     "about": "自己紹介",
-    "support": "献上（支援）",
+    "support": "献上・支援",
     "membership": "メンバーシップ",
     "event": "イベント",
     "goods": "グッズ",
     "log": "活動記録",
-    "notice": "ガイドライン",
+    "notice": "ルール",
     "contact": "おたより",
-    "inquiry": "問い合わせ・案件依頼",
+    "inquiry": "ご連絡・案件",
     "crowdfunding": "作品制作",
     "contest": "コンテスト"
   },

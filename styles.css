@@ -4578,10 +4578,10 @@ body:not(.no-anim) [onclick] {
 .upcoming-group-head{margin:16px 0 2px}
 .upcoming-item__members{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#ff5fae;color:#fff;font-size:11px;font-weight:900;vertical-align:middle}
 
-/* 配信予定：7件分の高さで固定し、内側をスクロール */
+/* 配信予定：最大6件分の高さまで。超えたら内側をスクロール */
 .upcoming-card{--upItemH:84px;--upGap:10px}
 .upcoming-list{
-  height:calc(var(--upItemH) * 7 + var(--upGap) * 6);
+  max-height:calc(var(--upItemH) * 6 + var(--upGap) * 5); /* 6件分が上限。少ないときは中身の高さに縮む */
   overflow-y:auto;overscroll-behavior:contain;padding-right:6px;
   scrollbar-width:thin;scrollbar-color:rgba(255,122,191,.55) rgba(255,122,191,.08);
 }
@@ -4617,3 +4617,176 @@ body:not(.no-anim) [onclick] {
 .live-pip.is-dragging{cursor:grabbing;opacity:.9}
 .live-pip.is-dragging a{pointer-events:none}
 .live-pip a,.live-pip img{-webkit-user-drag:none;user-drag:none}
+
+/* 配信予定カード下部の「スケジュールへ」 */
+.upcoming-more{display:block;width:fit-content;margin:14px auto 0;padding:10px 26px;text-decoration:none;font-weight:900}
+
+/* スケジュール（カレンダー） */
+.cal-nav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cal-nav__btn{min-width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer}
+.cal-nav__btn:disabled{opacity:.3;cursor:default}
+.cal-nav__today{height:44px;cursor:pointer}
+.cal-nav__select{height:44px;padding:0 10px;border-radius:12px;background:#1f1f25;color:#fff;font:inherit;font-weight:900;
+  border:1px solid rgba(255,122,191,.4);cursor:pointer}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-week{margin-bottom:4px;text-align:center;font-size:13px;font-weight:900;color:rgba(255,255,255,.65)}
+.cal-week span:first-child{color:#ff8a9d}
+.cal-week span:last-child{color:#8ab8ff}
+.cal-day{min-height:110px;min-width:0;padding:4px;border-radius:10px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,122,191,.16);display:flex;flex-direction:column;gap:6px}
+.cal-day--blank{background:transparent;border-color:transparent}
+.cal-day--today{border:2px solid #ff5fae;background:rgba(255,95,174,.1)}
+.cal-day__num{font-size:13px;font-weight:900;line-height:1}
+.cal-item{display:block;text-decoration:none;color:inherit;border-radius:8px;border:1px solid transparent;min-width:0}
+.cal-item:hover{border-color:#ff7abf;background:rgba(255,122,191,.12)}
+.cal-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
+.cal-item__title{font-size:11px;line-height:1.35;margin-top:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.cal-item__tag{display:inline-block;margin-right:4px;padding:0 6px;border-radius:999px;background:#ff5fae;color:#fff;font-size:10px;font-weight:900}
+.cal-item__tag--live{background:#ff2d55}
+/* 同じ日に複数あるとき：横並びの小さい表示（押し間違えないよう高さと間隔を確保） */
+.cal-day--multi .cal-item + .cal-item{border-top-color:rgba(255,255,255,.14)}
+/* 狭い画面：日のマス全体が1つのボタン */
+.cal-day--btn{cursor:pointer;font:inherit;color:inherit;text-align:left;align-items:stretch;justify-content:flex-start}
+.cal-grid--compact{gap:3px}
+.cal-grid--compact .cal-day{min-height:84px;padding:3px;gap:3px;border-radius:8px}
+.cal-grid--compact img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.cal-grid--compact .cal-item__title{font-size:9px;margin-top:0;-webkit-line-clamp:3}
+.cal-day__more{font-size:10px;font-weight:900;color:#ff9fd0;text-align:center}
+/* 複数ある日の一覧（狭い画面） */
+.cal-sheet{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+.cal-sheet__panel{width:100%;max-width:520px;max-height:75vh;overflow-y:auto;padding:14px;box-sizing:border-box;
+  background:#17171c;border-radius:18px 18px 0 0;border:1px solid rgba(255,122,191,.4);display:flex;flex-direction:column;gap:12px}
+.cal-sheet__head{display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.cal-sheet__close{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+.cal-sheet .cal-item{display:flex;gap:10px;align-items:center;flex:none;padding:6px;border-color:rgba(255,122,191,.25)}
+.cal-sheet .cal-item img{width:120px;flex:none}
+.cal-sheet .cal-item__title{font-size:13px;margin-top:0}
+.cal-card .card__head{flex-wrap:wrap;gap:4px 12px}
+.cal-nav .cal-nav__btn,.cal-nav .cal-nav__today{background:#1f1f25;color:#fff;border:1px solid rgba(255,122,191,.4);border-radius:12px;padding:0 14px;font-weight:900}
+a.cal-day{text-decoration:none;color:inherit}
+
+/* 視聴済みチェック */
+.cal-auto{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;font-size:13px;font-weight:900}
+.cal-auto__switch{min-width:64px;height:36px;border-radius:999px;cursor:pointer;font-weight:900;color:#fff;
+  background:#2b2b34;border:1px solid rgba(255,122,191,.4)}
+.cal-auto__switch[aria-pressed="true"]{background:#ff5fae;border-color:#ff5fae}
+.cal-note{font-size:12px;text-align:center;margin:12px 0 0}
+.cal-entry{position:relative;min-width:0;flex:none}
+.cal-check{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;padding:0;cursor:pointer;
+  font-size:15px;font-weight:900;line-height:1;color:rgba(255,255,255,.6);background:rgba(0,0,0,.65);border:2px solid rgba(255,255,255,.6)}
+.cal-check.is-watched{color:#fff;background:#ff5fae;border-color:#fff}
+.cal-thumb{position:relative;display:block}
+.cal-thumb.is-watched img{opacity:.75}  /* 見終わったサムネはほんの少しだけ暗く（ポップアップの一覧は暗くしない） */
+.cal-sheet .cal-thumb.is-watched img{opacity:1}
+.cal-thumb.is-watched::after{content:"✓";position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;
+  background:#ff5fae;color:#fff;border:1px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);font-size:8px;font-weight:900;line-height:12px;text-align:center}
+.cal-sheet .cal-entry{display:flex;align-items:center;gap:8px}
+.cal-sheet .cal-item{flex:1;min-width:0}
+.cal-sheet .cal-check{position:static;transform:none;flex:none;width:44px;height:44px;font-size:20px}
+.cal-item__tag{white-space:nowrap}
+
+/* 日のマス全体がボタン（押すと一覧がポップアップ） */
+button.cal-day{width:100%}
+.cal-day .cal-item{display:block}
+.cal-grid--compact .cal-day .cal-item{display:block}
+.cal-grid--compact .cal-thumb{width:100%}
+.cal-day__num{display:block}
+.cal-day--empty .cal-day__num{color:rgba(255,255,255,.25)}
+.cal-day--done .cal-day__num{color:#ff5fae}
+@media (min-width:821px){
+  .cal-sheet{align-items:center}
+  .cal-sheet__panel{border-radius:18px}
+}
+
+/* コンプリートの装飾 */
+.cal-day--done{border-color:#ff7abf}  /* サムネが見やすいよう、枠の色だけ変える */
+.cal-card--month{border:2px solid #ff7abf;box-shadow:0 0 22px rgba(255,95,174,.4)}
+.cal-card--month #calHeading::after{content:" 👑"}
+.cal-card--month .cal-week{border-bottom:2px solid rgba(255,122,191,.6);padding-bottom:4px}
+.cal-card--year{border:2px solid transparent;
+  background:linear-gradient(#17171c,#17171c) padding-box,linear-gradient(120deg,#ffd76a,#ff5fae,#fff1b8,#ff5fae,#ffd76a) border-box;
+  background-size:100% 100%,300% 300%;box-shadow:0 0 28px rgba(255,215,106,.35);animation:calGold 6s linear infinite}
+.cal-card--year #calHeading::after{content:" 🏆";}
+.cal-card--year #calHeading{color:#ffd76a}
+@keyframes calGold{to{background-position:0 0,300% 0}}
+
+/* コンプリートのお祝い（操作は邪魔しない） */
+.cal-fx{position:fixed;inset:0;z-index:9600;pointer-events:none;overflow:hidden}
+.cal-fx__p{position:absolute;left:0;top:0;line-height:1;will-change:transform}
+.cal-fx__banner{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;
+  text-align:center;padding:12px 22px;border-radius:18px;background:rgba(20,18,24,.93);border:2px solid #ff5fae;
+  box-shadow:0 0 24px rgba(255,95,174,.6);animation:calBanner 2.2s ease both}
+.cal-fx__icon{font-size:26px;line-height:1.2}
+.cal-fx__title{font-weight:900;font-size:18px;color:#ff9fd0}
+.cal-fx__sub{font-size:12px;color:rgba(255,255,255,.85)}
+.cal-fx--month .cal-fx__banner{animation-duration:3.8s;padding:16px 30px}
+.cal-fx--month .cal-fx__icon{font-size:40px}
+.cal-fx--month .cal-fx__title{font-size:22px}
+.cal-fx--year .cal-fx__banner{animation-duration:5.6s;padding:20px 36px;border-color:#ffd76a;box-shadow:0 0 36px rgba(255,215,106,.7)}
+.cal-fx--year .cal-fx__icon{font-size:54px}
+.cal-fx--year .cal-fx__title{font-size:25px;color:#ffd76a}
+@keyframes calBanner{0%{opacity:0;transform:translate(-50%,14px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1.05)}18%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+
+/* 複数ある日：サムネの下に1行のタイトル */
+.cal-day--multi .cal-item__title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:none}
+.cal-day--multi .cal-item__title.is-scrolling{text-overflow:clip}
+.cal-item__scroll{display:inline}
+.is-scrolling .cal-item__scroll{display:inline-block}
+.cal-note{white-space:pre-line}
+
+/* PC版：日のマスが横に伸びる表示 */
+.cal-card{position:relative}
+.cal-day.cal-pop{position:absolute;z-index:30;box-sizing:border-box;cursor:default;background:#221b24;border-color:#ff7abf;
+  box-shadow:0 8px 24px rgba(0,0,0,.65),0 0 14px rgba(255,95,174,.35)}
+.cal-day.cal-pop .cal-item{display:grid;grid-template-columns:var(--tw) 1fr;column-gap:4px;align-items:center}
+.cal-day.cal-pop .cal-item:hover{background:transparent;border-color:transparent}
+.cal-day.cal-pop--left .cal-item{grid-template-columns:1fr var(--tw)}
+.cal-pop__thumb{grid-column:1;grid-row:1;display:block;border-radius:7px}
+.cal-pop__thumb:hover{box-shadow:0 0 0 2px #ff7abf}
+.cal-pop__title{grid-column:1 / -1;grid-row:2;min-width:0;display:block;color:inherit;text-decoration:none}
+.cal-day.cal-pop .cal-check{grid-column:2;grid-row:1;position:static;transform:none;justify-self:center;width:32px;height:32px;font-size:17px}
+.cal-day.cal-pop--left .cal-pop__thumb{grid-column:2}
+.cal-day.cal-pop--left .cal-check{grid-column:1}
+.cal-pop .cal-thumb{width:100%}
+.cal-pop .cal-thumb img{display:block;width:100%}
+.cal-pop .cal-thumb.is-watched img{opacity:1}
+.cal-pop .cal-thumb.is-watched::after{display:none}
+
+/* 伸びた枠：サムネにカーソルを合わせると▸再生ボタンがぽんっと出る（色はチェックマークと同じ） */
+.cal-pop__thumb{position:relative}
+.cal-pop__thumb::before,.cal-pop__thumb::after{content:"";position:absolute;left:50%;top:50%;pointer-events:none;
+  opacity:0;transform:translate(-50%,-50%) scale(0);transition:transform .15s,opacity .15s}
+.cal-pop__thumb::before{width:32px;height:32px;box-sizing:border-box;border-radius:50%;background:#ff5fae;border:2px solid #fff;
+  box-shadow:0 0 8px rgba(0,0,0,.6);z-index:1}
+.cal-pop__thumb::after{width:11px;height:13px;margin-left:1.5px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);z-index:2}
+.cal-pop__thumb:hover::before,.cal-pop__thumb:hover::after,
+.cal-pop__thumb:focus-visible::before,.cal-pop__thumb:focus-visible::after{opacity:1;transform:translate(-50%,-50%) scale(1);
+  animation:calPlayPop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes calPlayPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}100%{transform:translate(-50%,-50%) scale(1)}}
+body.no-anim .cal-pop__thumb::before,body.no-anim .cal-pop__thumb::after{animation:none;transition:none}
+/* 伸びた枠のタイトルは「…」なしの1行（自動で流れる） */
+.cal-day.cal-pop .cal-item__title{display:block;white-space:nowrap;overflow:hidden;text-overflow:clip;-webkit-line-clamp:none}
+.cal-pop .cal-item__scroll{display:inline-block}
+
+/* 「今日」を押した3秒間：今日の枠を白い光がぐるぐる回る */
+@property --calSpin{syntax:"<angle>";inherits:false;initial-value:0deg}
+.cal-day--spot{position:relative}
+.cal-day--spot::before{content:"";position:absolute;inset:-2px;border-radius:11px;padding:3px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--calSpin),transparent 0deg,transparent 200deg,rgba(255,255,255,.35) 270deg,#fff 340deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  filter:drop-shadow(0 0 4px #fff);animation:calSpin 1s linear infinite}
+@keyframes calSpin{to{--calSpin:360deg}}
+
+/* PC版タブ：常に1段で横スクロール。ヘッダーの実際の高さ（app.jsが測る）の真下に置く */
+.tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;top:var(--topbar-height,58px)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab{flex:none;white-space:nowrap}
+.tabs__arrow{flex:none;position:sticky;z-index:2;align-self:stretch;width:32px;border-radius:4px;cursor:pointer;padding:0;
+  border:1px solid rgba(255,121,176,.7);background:#1a0f16;color:#ff9fd0;font-size:20px;font-weight:900;line-height:1;display:none}
+.tabs__arrow--prev{left:-6px;margin-right:-4px}
+.tabs__arrow--next{right:-6px;margin-left:-4px}
+.tabs.can-prev .tabs__arrow--prev,.tabs.can-next .tabs__arrow--next{display:block}
+/* タブ上のスワイプは横スクロールだけ。つかんでいる間はカーソルを変える */
+.tabs{touch-action:pan-x;user-select:none;-webkit-user-select:none}
+.tabs .tab{-webkit-user-drag:none}
+.tabs.is-dragging,.tabs.is-dragging .tab{cursor:grabbing}

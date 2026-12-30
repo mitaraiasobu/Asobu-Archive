@@ -1520,6 +1520,7 @@ function renderStaticTexts() {
 
   if (typeof renderUpcoming === "function") renderUpcoming();
   if (typeof renderChannelCard === "function") renderChannelCard();
+  if (typeof renderScheduleCalendar === "function") renderScheduleCalendar();
 
   // ページ本文内の音声付きYouTube埋め込みを検知し、再生中はBGMを一時停止する
   if (typeof initContentVideoDucking === "function") initContentVideoDucking();
@@ -1949,7 +1950,7 @@ async function setLang(lang) {
 
 function handleRoute() {
   const hash = location.hash.replace("#", "") || "home";
-  const known = ["home", "about", "support", "goods", "event", "log", "membership", "notice", "contact", "crowdfunding", "contest", "inquiry", "temporary", "school-coloring-contest"];
+  const known = ["home", "schedule", "about", "support", "goods", "event", "log", "membership", "notice", "contact", "crowdfunding", "contest", "inquiry", "temporary", "school-coloring-contest"];
 
   // 完全一致ならそのままタブ切り替え
   if (known.includes(hash)) {
@@ -2576,6 +2577,105 @@ function toggleAcc(id) {
   if (el) el.classList.toggle('open');
 }
 
+/* PC版タブ：常に1段。入りきらないときは横スクロール（‹ › ボタン・マウスホイール対応） */
+function initTabStrip() {
+  const bar = document.getElementById("tabs");
+  const header = document.querySelector(".topbar");
+  if (!bar || bar.dataset.strip) return;
+  bar.dataset.strip = "1";
+
+  const arrow = (cls, text, dir, label) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tabs__arrow " + cls;
+    b.textContent = text;
+    b.setAttribute("aria-label", label);
+    b.addEventListener("click", () => bar.scrollBy({ left: dir * bar.clientWidth * 0.6, behavior: "smooth" }));
+    return b;
+  };
+  bar.prepend(arrow("tabs__arrow--prev", "‹", -1, "前のタブ"));
+  bar.append(arrow("tabs__arrow--next", "›", 1, "次のタブ"));
+
+  const update = () => {
+    const max = bar.scrollWidth - bar.clientWidth;
+    bar.classList.toggle("can-prev", bar.scrollLeft > 2);
+    bar.classList.toggle("can-next", bar.scrollLeft < max - 2);
+  };
+  // 選択中のタブが隠れていたら見える位置まで寄せる
+  const showActive = () => {
+    const a = bar.querySelector(".tab.active");
+    if (a && bar.clientWidth) {
+      const r = a.getBoundingClientRect(), o = bar.getBoundingClientRect();
+      if (r.left < o.left + 40 || r.right > o.right - 40) {
+        bar.scrollBy({ left: (r.left + r.right) / 2 - (o.left + o.right) / 2, behavior: "smooth" });
+      }
+    }
+    update();
+  };
+  bar.addEventListener("scroll", update, { passive: true });
+  // タブの上でのホイール操作は、端まで行ってもページを動かさずタブだけに使う
+  bar.addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return;  // 拡大縮小はそのまま
+    e.preventDefault();
+    bar.scrollLeft += (e.deltaX + e.deltaY) * (e.deltaMode === 1 ? 16 : 1);
+  }, { passive: false });
+
+  // 長押し（またはつかんで横に動かす）でスライド。指での操作はブラウザ標準の横スクロール
+  bar.querySelectorAll(".tab").forEach((t) => t.setAttribute("draggable", "false"));
+  let drag = null, holdTimer = null, blockClick = false;
+  const startDrag = () => {
+    if (!drag || drag.on) return;
+    drag.on = true;
+    bar.classList.add("is-dragging");
+  };
+  const move = (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) startDrag();
+    if (drag.on) bar.scrollLeft = drag.left - dx;
+  };
+  const end = () => {
+    if (!drag) return;
+    clearTimeout(holdTimer);
+    if (drag.on) {  // スライドした直後のクリックではタブを切り替えない
+      blockClick = true;
+      setTimeout(() => { blockClick = false; }, 50);
+    }
+    drag = null;
+    bar.classList.remove("is-dragging");
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", end);
+    window.removeEventListener("pointercancel", end);
+  };
+  bar.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || e.button !== 0 || e.target.closest(".tabs__arrow")) return;
+    drag = { x: e.clientX, left: bar.scrollLeft, on: false };
+    holdTimer = setTimeout(startDrag, 350);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+  });
+  bar.addEventListener("click", (e) => {
+    if (blockClick) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  window.addEventListener("hashchange", () => setTimeout(showActive, 50));
+
+  // ヘッダーの高さは幅で変わるので実測して、その真下にタブを置く
+  const measure = () => {
+    if (header) document.documentElement.style.setProperty("--topbar-height", header.offsetHeight + "px");
+    update();
+  };
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(measure);
+    if (header) ro.observe(header);
+    ro.observe(bar);
+    bar.querySelectorAll(".tab").forEach((t) => ro.observe(t));  // タブ名が入った・言語が変わった
+  }
+  window.addEventListener("resize", measure);
+  measure();
+  setTimeout(showActive, 800);
+}
+
 async function init() {
   // ── ヘッダーを上部固定 ──────────────────────────────────────────
   if (!document.getElementById("header-fixed-style")) {
@@ -2594,6 +2694,7 @@ async function init() {
     document.head.appendChild(s);
   }
   // ────────────────────────────────────────────────────────────────
+  initTabStrip();
 
   wireOnce();
 
@@ -4669,6 +4770,10 @@ function initContentVideoDucking() {
    配信予定（schedule.json：GitHub Actionsが30分ごとにYouTubeから更新）
    ───────────────────────────────────────────────────────────── */
 var __upcomingData = null;
+// タイトルに「フリーチャット」を含む枠はサイト上に表示しない
+function asobuIsShownTitle(it) {
+  return String((it && it.title) || "").indexOf("フリーチャット") === -1;
+}
 var __upcomingLoading = false;
 
 function renderUpcoming() {
@@ -4684,6 +4789,7 @@ function renderUpcoming() {
         .catch(function () { return { items: [] }; })
         .then(function (d) {
           __upcomingData = d && Array.isArray(d.items) ? d : { items: [] };
+          __upcomingData.items = __upcomingData.items.filter(asobuIsShownTitle);
           __upcomingLoading = false;
           renderUpcoming();
         });
@@ -4706,6 +4812,8 @@ function renderUpcoming() {
     return asobuLiveBase(it) + LIVE_DURATION_MS > now;
   });
   var head = document.getElementById("upcomingHead");
+  var moreBtn = document.getElementById("upcomingMoreBtn");
+  if (moreBtn) moreBtn.textContent = { ja: "📆 カレンダーへ", en: "📆 View Calendar", ko: "📆 캘린더 보기" }[lang] || "📆 カレンダーへ";
   if (!items.length) {
     // 予定が無いときは見出し・一覧を隠し、一言メッセージだけ残す
     if (head) head.hidden = true;
@@ -4781,6 +4889,36 @@ function renderUpcoming() {
     }
     g.items.forEach(function (it) { list.appendChild(buildItem(it)); });
   });
+  initUpcomingScrollHint(list);
+}
+
+/* スクロールできるとき：一覧が画面に表示されて2秒後に一度だけ下へ動かして戻し、続きがあることを知らせる */
+var __upcomingHintDone = false;
+function initUpcomingScrollHint(list) {
+  if (__upcomingHintDone || list.__hintWatch || !window.IntersectionObserver) return;
+  var timer = null;
+  function cancel() { __upcomingHintDone = true; clearTimeout(timer); io.disconnect(); }
+  function run() {
+    if (__upcomingHintDone) return;
+    if (list.scrollHeight - list.clientHeight < 8) return;
+    // イントロや告知画面に隠れている間は待つ
+    var r = list.getBoundingClientRect();
+    var top = document.elementFromPoint(r.left + 24, Math.max(r.top + 24, 1));
+    if (!top || !list.contains(top)) { timer = setTimeout(run, 2000); return; }
+    cancel();
+    list.scrollTo({ top: Math.min(120, list.scrollHeight - list.clientHeight), behavior: "smooth" });
+    setTimeout(function () { list.scrollTo({ top: 0, behavior: "smooth" }); }, 1100);
+  }
+  var io = new IntersectionObserver(function (es) {
+    clearTimeout(timer);
+    if (es[es.length - 1].isIntersecting) timer = setTimeout(run, 2000);
+  }, { threshold: 0.6 });
+  list.__hintWatch = io;
+  // 自分で操作した人には出さない
+  ["wheel", "touchstart", "pointerdown"].forEach(function (ev) {
+    list.addEventListener(ev, cancel, { once: true, passive: true });
+  });
+  io.observe(list);
 }
 
 
@@ -4880,7 +5018,7 @@ function asobuIsLiveNow(it) {
     fetch("./schedule.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; })
-      .then(function (d) { if (d && Array.isArray(d.items)) { data = d; update(); } });
+      .then(function (d) { if (d && Array.isArray(d.items)) { d.items = d.items.filter(asobuIsShownTitle); data = d; update(); } });
   }
 
   function currentLive() {
