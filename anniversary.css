@@ -1,0 +1,134 @@
+/* ホーム上部の一周年記念コーナー：ここだけ白×レースの明るい空間 */
+.anni{position:relative;overflow:hidden;margin:0 0 20px;padding:28px 20px 30px;border-radius:24px;color:#2a2730;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(255,193,220,.55),transparent 34%),
+    radial-gradient(circle at 90% 92%,rgba(255,193,220,.5),transparent 36%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 2px,transparent 2px 26px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.5) 0 2px,transparent 2px 26px),
+    #e9e6ee;
+  border:3px solid #2a2730;box-shadow:0 0 0 3px #fff inset,0 0 26px rgba(255,121,176,.35)}
+
+/* ── 紙吹雪：ゆっくり、ひらひら。文字やカードより下の層に降らせる ── */
+.anni__rain{position:absolute;inset:0;pointer-events:none;z-index:0;container-type:size}
+.anni>:not(.anni__rain){position:relative;z-index:1}
+.anni__rain i{position:absolute;top:-24px;font-style:normal;line-height:1;opacity:.85;
+  animation:anniDrift var(--fall) linear var(--delay) infinite,anniFlutter var(--flutter) ease-in-out var(--delay) infinite alternate}
+.anni__paper{width:var(--size);height:calc(var(--size) * 1.6);border-radius:2px}
+.anni__heart{font-size:var(--size)}
+@keyframes anniDrift{from{translate:0 0}to{translate:0 calc(100cqh + 48px)}}
+@keyframes anniFlutter{from{transform:translateX(calc(var(--sway) * -1)) rotate(-35deg) rotateY(0deg)}to{transform:translateX(var(--sway)) rotate(35deg) rotateY(65deg)}}
+body.no-anim .anni__rain{display:none}
+
+/* ── 見出し ── */
+.anni__head{text-align:center;margin-bottom:22px;container-type:inline-size}
+.anni__ribbon{font-size:22px;letter-spacing:.3em}
+.anni__title{margin:0;font-family:"Segoe Script","Brush Script MT",cursive;font-size:clamp(34px,8vw,58px);line-height:1.15;
+  text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 5px 0 #ffc1dc}
+.anni__name{margin:8px 0 2px;font-weight:900;font-size:17px}
+.anni__thanks{margin:0;font-size:13px;color:#5d5867}
+
+/* ── 本体はまん中の1列。カードの見た目はそろえる ── */
+.anni__body{display:flex;flex-direction:column;gap:22px;max-width:860px;margin:0 auto}
+.anni__stream,.anni__goods,.anni__mm,.kakizome,.anni__ct{border-radius:20px;background:#fff;border:3px solid #2a2730;box-shadow:0 5px 0 #ffc1dc;text-align:center}
+.anni__goods-title,.anni__mm-title,.anni__ct-title,.anni a.kakizome__tag{margin:0;font-size:21px;font-weight:900;line-height:1.5;color:#e0398a;text-decoration:none}
+
+/* ボタン（押せると分かる形） */
+.anni a.anni__notify,.anni a.anni__mm-btn,.anni a.anni__ct-btn,.anni a.anni__btn,.anni a.kakizome__post{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;padding:11px 26px;border-radius:999px;border:3px solid #2a2730;background:#ff5fae;color:#fff;font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 4px 0 #2a2730;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.anni a.anni__btn--sub,.anni a.kakizome__all{background:#fff;color:#2a2730}
+.anni a.anni__notify:hover,.anni a.anni__mm-btn:hover,.anni a.anni__ct-btn:hover,.anni a.anni__btn:hover,.anni a.kakizome__post:hover{transform:translateY(2px);box-shadow:0 2px 0 #2a2730}
+.anni a.anni__notify:active,.anni a.anni__mm-btn:active,.anni a.anni__ct-btn:active,.anni a.anni__btn:active,.anni a.kakizome__post:active{transform:translateY(4px);box-shadow:0 0 0 #2a2730}
+
+/* ── サムネ（タップで配信ページへ） ── */
+.anni a.anni__kvlink{position:relative;z-index:3;display:block;transition:transform .15s}
+.anni a.anni__kvlink:hover{transform:translateY(-2px)}
+.anni__kv{display:block;width:100%;height:auto;border-radius:20px;border:3px solid #fff;box-shadow:0 6px 18px rgba(42,39,48,.25)}
+
+/* ── 配信の案内 ── */
+.anni__stream{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 26px;padding:16px 12px}
+.anni__when{display:flex;align-items:center;gap:14px;text-align:left}
+.anni__day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:6px 8px;border-radius:12px;background:#2a2730;color:#fff;font-size:24px;font-weight:900;line-height:1.1}
+.anni__day small{font-size:11px;letter-spacing:.2em;color:#ffc1dc}
+.anni__time{display:flex;flex-direction:column;font-size:14px;color:#5d5867}
+.anni__time b{font-size:19px;color:#2a2730}
+
+/* ── 上段：サムネ＋配信の案内 ｜ 紹介動画 ── */
+.anni__top{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px}
+.anni__lead{display:flex;flex-direction:column;gap:18px;min-width:0}
+.anni__lead .anni__stream{flex:1;align-content:center}
+/* ── 下段：グッズ ｜ イラコン（同じ高さ） ── */
+.anni__pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.anni__videowrap{position:relative;min-width:0}
+.anni a.anni__video{position:relative;z-index:3;display:block;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:3px solid #2a2730;box-shadow:0 5px 0 #ffc1dc;background:#2a2730}
+.anni__video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anni__goods{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;min-width:0}
+.anni__goods img{width:100%;height:auto;border-radius:14px}
+.anni__goods-text{margin:0;font-size:13px;color:#5d5867}
+.anni__links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:4px}
+.anni .anni__links a.anni__btn{padding:9px 18px;font-size:13px}
+
+/* ── マシュマロ募集 ── */
+.anni__mm{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 16px 24px;min-width:0}
+.anni__mm-title{margin:0}
+/* ほかのカードと同じ「見出し → 中身の枠 → 下にボタン」の並び。中身はマシュマロの画面ふう */
+.anni__mm-card{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;padding:10px 10px 0;border-radius:14px;background:#f3969a}
+.anni__mm-paper{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;padding:16px 10px 8px;border-radius:8px;background:#fff}
+.anni__mm-text{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0;white-space:pre-line;font-size:13.5px;font-weight:700;line-height:1.9}
+.anni__mm-brand{margin-top:8px;font-size:12px;letter-spacing:.08em;color:#a9a5a8}
+.anni__mm-icon{display:block;width:48px;height:46px;margin:2px 0}
+
+/* ── #御手洗遊かきぞめ ── */
+.kakizome{position:relative;padding:20px 14px 24px;min-width:0}
+.kakizome__text{margin:10px 0 14px;font-weight:900;font-size:14px;line-height:1.9;white-space:pre-line}
+.kakizome__slider{position:relative;z-index:3;display:flex;align-items:center;gap:6px;margin:18px 0}
+.kakizome__slider[hidden]{display:none}
+.kakizome__track{flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}
+.kakizome__item{flex:none;width:170px;scroll-snap-align:start;text-decoration:none;color:#2a2730;font-size:12px;font-weight:700}
+.kakizome__item img{display:block;width:170px;height:170px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid #ddd}
+.kakizome__item span{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kakizome__btn{flex:none;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:#ff5fae;color:#fff;font-size:20px;line-height:1}
+
+/* ── イラコンの案内 ── */
+.anni__ct{display:flex;flex-direction:column;align-items:center;padding:20px 16px 24px;min-width:0}
+.anni__ct-title{margin:0 0 14px}
+.anni__ct-mystery{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:230px;border-radius:14px;background:linear-gradient(135deg,#2a2730,#5a3d55);color:#fff}
+.anni__ct-mystery b{font-size:clamp(64px,14vw,100px);letter-spacing:.12em;line-height:1}
+.anni__ct-mystery span{font-size:clamp(20px,4vw,28px);font-weight:900;color:#ffc1dc}
+.anni a.anni__ct-btn{margin-top:18px}
+
+/* ── 飾りのイラスト（角や余白に少しだけ忍ばせる） ── */
+.fanart{display:flex;justify-content:center;align-items:center;min-width:0;pointer-events:none}
+.fanart img,.fanart video{display:block;max-width:100%;max-height:100%;width:auto;height:auto;transform:rotate(var(--tilt,0deg));animation:fanFloat 5s ease-in-out infinite}
+.fanart__card{border:5px solid #fff;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.fanart__clear{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+@keyframes fanFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+body.no-anim .fanart img,body.no-anim .fanart video{animation:none}
+.anni__side{position:absolute;top:8px;width:120px;height:130px}
+.anni__side--l{left:0}
+.anni__side--r{right:0}
+.anni .anni__peek{position:absolute;z-index:4}
+.anni__peek .fanart__clear{filter:drop-shadow(0 0 1px rgba(42,39,48,.75)) drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+.anni .anni__peek--video{top:-34px;left:-18px;width:96px;height:96px}
+.anni .anni__peek--mm{left:14px;bottom:12px;width:110px;height:120px}
+.anni .anni__peek--kaki{right:12px;bottom:8px;width:120px;height:110px}
+.fanart--page{height:180px;margin:22px auto 6px}
+/* 見出しの横に絵が入りきらない幅では、重ならないように出さない */
+@container (max-width:799px){.anni .anni__side{display:none}}
+
+/* ── マウスの跡に出るハートの粒 ── */
+.anni__trail{position:fixed;z-index:60;pointer-events:none;line-height:1;transform:translate(-50%,-50%);text-shadow:0 0 6px currentColor;animation:anniTrail .9s ease-out forwards}
+@keyframes anniTrail{0%{opacity:0;scale:.4}20%{opacity:1;scale:1.15;filter:brightness(1.6)}55%{opacity:.9;scale:.9;filter:brightness(1)}100%{opacity:0;scale:.35;translate:var(--dx) var(--dy);filter:brightness(1.8)}}
+
+/* ── せまい画面は全部1列 ── */
+@media (max-width:700px){
+  .anni{padding:22px 12px 24px;border-radius:18px}
+  .anni__body{gap:18px}
+  .anni__top,.anni__pair{grid-template-columns:minmax(0,1fr);gap:18px}
+  .anni__lead .anni__stream{flex:none}
+  .anni__videowrap{width:min(240px,70%);justify-self:center}
+  .kakizome__text{font-size:12.5px}
+  .kakizome__item,.kakizome__item img{width:140px}
+  .kakizome__item img{height:140px}
+  .anni .anni__peek--video{top:-26px;left:auto;right:-38px;width:84px;height:84px}
+  .anni .anni__peek--mm{left:-4px;bottom:4px;width:68px;height:76px}
+  .anni .anni__peek--kaki{right:6px;bottom:6px;width:82px;height:82px}
+}

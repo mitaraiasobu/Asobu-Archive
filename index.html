@@ -6,6 +6,7 @@
   <title>遊アーカイブ | 御手洗 遊</title>
   <link rel="icon" href="./assets/siteicon.png" type="image/png" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./anniversary.css" />
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Dela+Gothic+One&family=Kaisei+Tokumin:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@400;700;800;900&display=swap" rel="stylesheet" />
   
   <!-- PayPal SDK -->
@@ -113,6 +114,79 @@
   <main class="container">
     <!-- HOME -->
     <section class="page" id="page-home">
+      <section class="anni" id="anniversary" aria-label="1st Anniversary">
+        <div class="anni__rain" data-anni="rain" aria-hidden="true"></div>
+        <header class="anni__head">
+          <div class="fanart anni__side anni__side--l" data-fanart></div>
+          <div class="fanart anni__side anni__side--r" data-fanart></div>
+          <div class="anni__ribbon" aria-hidden="true">♡🎀♡</div>
+          <h2 class="anni__title">1st Anniversary</h2>
+          <p class="anni__name" data-anni="name"></p>
+          <p class="anni__thanks" data-anni="thanks"></p>
+        </header>
+        <div class="anni__body">
+          <div class="anni__top">
+            <div class="anni__lead">
+              <a class="anni__kvlink" href="https://www.youtube.com/watch?v=NpGpIqiR0cw" target="_blank" rel="noopener"><img class="anni__kv" src="./assets/一周年サムネ.png" alt="1st Anniversary" /></a>
+              <div class="anni__stream">
+                <div class="anni__when">
+                  <span class="anni__day">1.3<small>SUN</small></span>
+                  <span class="anni__time"><b data-anni="date"></b><span data-anni="time"></span></span>
+                </div>
+                <a class="anni__notify" data-anni="streamLink" target="_blank" rel="noopener"><span data-anni="notify"></span></a>
+              </div>
+            </div>
+            <div class="anni__videowrap">
+              <a class="anni__video" href="https://www.youtube.com/shorts/u5-6_yCYlik" target="_blank" rel="noopener" aria-label="一周年記念の告知ショートを見る">
+                <video src="./assets/anniversary/announce.mp4" poster="./assets/anniversary/announce.jpg" autoplay muted loop playsinline preload="metadata"></video>
+              </a>
+              <div class="fanart anni__peek anni__peek--video" data-fanart data-clear></div>
+            </div>
+          </div>
+          <div class="anni__pair">
+            <div class="anni__goods">
+              <p class="anni__goods-title" data-anni="goodsTitle"></p>
+              <img src="./assets/goods/一周年記念シルエット.jpg" alt="1st Anniversary Goods" />
+              <p class="anni__goods-text" data-anni="goodsText"></p>
+              <div class="anni__links">
+                <a class="anni__btn" data-anni="goodsLink" target="_blank" rel="noopener"><span data-anni="buy"></span></a>
+                <a class="anni__btn anni__btn--sub" href="#goods"><span data-anni="detail"></span></a>
+              </div>
+            </div>
+            <div class="anni__ct">
+              <p class="anni__ct-title" data-anni="contest"></p>
+              <div class="anni__ct-mystery"><b>？？？</b><span data-anni="theme"></span></div>
+              <a class="anni__ct-btn" href="#contest"><span data-anni="contestBtn"></span></a>
+            </div>
+          </div>
+          <div class="anni__pair">
+            <div class="anni__mm">
+              <div class="fanart anni__peek anni__peek--mm" data-fanart data-clear></div>
+              <p class="anni__mm-title" data-anni="mmTitle"></p>
+              <div class="anni__mm-card">
+                <div class="anni__mm-paper">
+                  <p class="anni__mm-text" data-anni="mmText"></p>
+                  <span class="anni__mm-brand">マシュマロ</span>
+                </div>
+                <img class="anni__mm-icon" src="./assets/anniversary/marshmallow.png" alt="" width="48" height="46" />
+              </div>
+              <a class="anni__mm-btn" href="https://marshmallow-qa.com/g2t47f2przg3nzd" target="_blank" rel="noopener"><span data-anni="mmButton"></span></a>
+            </div>
+            <div class="kakizome">
+              <div class="fanart anni__peek anni__peek--kaki" data-fanart data-clear></div>
+              <a class="kakizome__tag" data-anni="tagLink" target="_blank" rel="noopener">#御手洗遊かきぞめ</a>
+              <p class="kakizome__text" data-anni="kakizome"></p>
+              <a class="kakizome__post" data-anni="postLink" target="_blank" rel="noopener"><span data-anni="post"></span></a>
+              <div class="kakizome__slider" data-anni="slider" hidden>
+                <button type="button" class="kakizome__btn" data-anni="prev" aria-label="prev">‹</button>
+                <div class="kakizome__track" data-anni="track"></div>
+                <button type="button" class="kakizome__btn" data-anni="next" aria-label="next">›</button>
+              </div>
+              <a class="kakizome__post kakizome__all" data-anni="allLink" target="_blank" rel="noopener"><span data-anni="all"></span></a>
+            </div>
+          </div>
+        </div>
+      </section>
       <div class="hero">
         <div class="hero__left">
           <p class="muted" id="homeLead"></p>
@@ -183,7 +257,7 @@
               <div class="asobu-note__text prose" id="scheduleNoteText"></div>
             </div>
 
-            <a class="btn primary upcoming-more" id="upcomingMoreBtn" href="#schedule">📆 カレンダーへ</a>
+            <a class="btn primary upcoming-more" id="upcomingMoreBtn" href="#schedule">📆 カレンダーを見る</a>
           </section>
 
         </div>
@@ -397,6 +471,7 @@
   <audio id="bgMusic" preload="auto"></audio>
 
   <script src="./app.js"></script>
+  <script src="./anniversary.js"></script>
   <script src="./calendar.js"></script>
 </body>
 </html>

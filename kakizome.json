@@ -1,0 +1,36 @@
+{
+  "posts": [
+    {
+      "image": "./assets/kakizome/k01.webp",
+      "name": "御手洗遊"
+    },
+    {
+      "image": "./assets/kakizome/k02.webp",
+      "name": "御手洗遊（ミスった）"
+    },
+    {
+      "image": "./assets/kakizome/k03.webp",
+      "name": "えびなちょす"
+    },
+    {
+      "image": "./assets/kakizome/k04.webp",
+      "name": "3Q"
+    },
+    {
+      "image": "./assets/kakizome/k05.webp",
+      "name": "ぎよーむさん"
+    },
+    {
+      "image": "./assets/kakizome/k06.webp",
+      "name": "しゅうまいやん"
+    },
+    {
+      "image": "./assets/kakizome/k07.webp",
+      "name": "カレーにゃん"
+    },
+    {
+      "image": "./assets/kakizome/k08.webp",
+      "name": "もんにゃん"
+    }
+  ]
+}

@@ -1361,6 +1361,7 @@ function renderStaticTexts() {
   renderScheduleNote();
 
   const homeHeadline = $("#homeHeadline");
+  if (window.renderAnniversary) window.renderAnniversary(state.lang);
   const homeLead = $("#homeLead");
   if (homeHeadline) homeHeadline.textContent = t("home.headline");
   if (homeLead) homeLead.textContent = t("home.lead");
@@ -1639,7 +1640,7 @@ async function openModal(ev) {
     if (ev.linkTab) {
       const btn = document.createElement("button");
       btn.className = "btn primary";
-      btn.textContent = t("event.detailsBtn") || "詳細 →";
+      btn.textContent = t("event.detailsBtn") || "詳細を見る →";
       btn.addEventListener("click", () => {
         closeModal();
         location.hash = ev.linkTab;
@@ -4241,6 +4242,11 @@ function renderHomeNotice() {
       return parseInt(b.dataset.goodsOrder, 10) - parseInt(a.dataset.goodsOrder, 10);
     });
     boxes = boxes.slice(0, 3);
+    // ホームでは、ボイス オーダーメイド（order 9）の場所にデビューグッズ（order 1）を出す
+    var debut = container && container.querySelector('.goods-box[data-goods-order="1"]');
+    if (debut) {
+      boxes = boxes.map(function (b) { return b.dataset.goodsOrder === "9" ? debut : b; });
+    }
 
     goodsListEl.innerHTML = "";
     boxes.forEach(function (box) {
@@ -4813,7 +4819,7 @@ function renderUpcoming() {
   });
   var head = document.getElementById("upcomingHead");
   var moreBtn = document.getElementById("upcomingMoreBtn");
-  if (moreBtn) moreBtn.textContent = { ja: "📆 カレンダーへ", en: "📆 View Calendar", ko: "📆 캘린더 보기" }[lang] || "📆 カレンダーへ";
+  if (moreBtn) moreBtn.textContent = { ja: "📆 カレンダーを見る", en: "📆 View Calendar", ko: "📆 캘린더 보기" }[lang] || "📆 カレンダーを見る";
   if (!items.length) {
     // 予定が無いときは見出し・一覧を隠し、一言メッセージだけ残す
     if (head) head.hidden = true;
@@ -4945,7 +4951,7 @@ function renderChannelCard() {
 
   var lang = (typeof state !== "undefined" && state.lang) || "ja";
   var L = {
-    ja: { subs: function (n) { return "登録者 約" + n + "人"; }, vids: function (n) { return "動画 " + n + "本"; }, view: "チャンネルを見る", sub: "チャンネル登録" },
+    ja: { subs: function (n) { return "登録者 約" + n + "人"; }, vids: function (n) { return "動画 " + n + "本"; }, view: "チャンネルを見る", sub: "チャンネル登録する" },
     en: { subs: function (n) { return "About " + n + " subscribers"; }, vids: function (n) { return n + " videos"; }, view: "View channel", sub: "Subscribe" },
     ko: { subs: function (n) { return "구독자 약 " + n + "명"; }, vids: function (n) { return "동영상 " + n + "개"; }, view: "채널 보기", sub: "구독하기" }
   }[lang];
